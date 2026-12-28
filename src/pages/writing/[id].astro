@@ -1,0 +1,89 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, estimateReadingTime } from '../../utils/date';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  );
+
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      newerPost: index > 0 ? posts[index - 1] : null,
+      olderPost: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+  newerPost: CollectionEntry<'writing'> | null;
+  olderPost: CollectionEntry<'writing'> | null;
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const { Content } = await render(post);
+const readingTime = estimateReadingTime(post.body);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} ogType="article">
+  <a class="back-link" href="/writing">← All writing</a>
+
+  <article>
+    <header class="article-header">
+      <h1 class="article-title">{post.data.title}</h1>
+      <div class="article-meta">
+        <time datetime={post.data.pubDate.toISOString()}>
+          {formatDate(post.data.pubDate)}
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime}</span>
+        {
+          post.data.updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Updated {formatDate(post.data.updatedDate)}</span>
+            </>
+          )
+        }
+      </div>
+      {
+        post.data.tags.length > 0 && (
+          <div class="tag-list" style="margin-top: 0.9rem;">
+            {post.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {
+    (olderPost || newerPost) && (
+      <nav class="article-nav" aria-label="Post navigation">
+        {olderPost ? (
+          <a class="article-nav-item prev" href={`/writing/${olderPost.id}`}>
+            <span class="article-nav-label">← Older</span>
+            <span class="article-nav-title">{olderPost.data.title}</span>
+          </a>
+        ) : (
+          <div />
+        )}
+        {newerPost && (
+          <a class="article-nav-item next" href={`/writing/${newerPost.id}`}>
+            <span class="article-nav-label">Newer →</span>
+            <span class="article-nav-title">{newerPost.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )
+  }
+</BaseLayout>
