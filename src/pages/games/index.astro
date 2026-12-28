@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameCard from '../../components/GameCard.astro';
+import { games } from '../../data/games';
+---
+
+<BaseLayout
+  title="Games"
+  description="Small browser games and interactive experiments hosted on abhayps.com."
+>
+  <header class="page-header">
+    <h1 class="page-title">Games</h1>
+    <p class="page-subtitle">
+      Small browser games and interactive experiments living under <code>/games</code>.
+    </p>
+  </header>
+
+  <div class="card-grid">
+    {games.map((game) => <GameCard game={game} />)}
+  </div>
+
+  <aside class="callout" aria-label="How to add games">
+    <strong>Adding a new game</strong>
+    <ul>
+      <li>
+        <strong>Built-in Astro page:</strong> create <code>src/pages/games/my-game.astro</code> to
+        inherit this layout and light/dark theme automatically.
+      </li>
+      <li>
+        <strong>Standalone HTML5 build:</strong> drop static files into{' '}
+        <code>public/games/my-game/index.html</code> (works for plain Canvas, Phaser, Godot, or Unity
+        Web exports) and it serves verbatim at <code>/games/my-game/</code>.
+      </li>
+      <li>
+        Register the entry in <code>src/data/games.ts</code> so it shows up here and optionally on the
+        homepage.
+      </li>
+    </ul>
+  </aside>
+</BaseLayout>

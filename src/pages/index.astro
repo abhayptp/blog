@@ -1,0 +1,155 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import GameCard from '../components/GameCard.astro';
+import { site } from '../data/site';
+import { games } from '../data/games';
+
+const allPosts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const recentPosts = allPosts.slice(0, 3);
+const featuredGames = games.filter((game) => game.featured).slice(0, 2);
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-meta">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>{site.status} · Google (Napa)</span>
+    </div>
+    <h1 class="hero-title">{site.name}</h1>
+    <p class="hero-tagline">{site.tagline}</p>
+    <p class="hero-intro">{site.intro}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/writing">Read writing</a>
+      <a class="btn" href="/games">Explore games</a>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" aria-labelledby="experience-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="experience-heading">Experience</h2>
+    </div>
+    <div class="experience-list">
+      {
+        site.experience.map((item) => (
+          <div class="experience-item">
+            <div class="experience-period">{item.period}</div>
+            <div>
+              <div class="experience-heading">
+                <span class="experience-company">{item.company}</span>
+                <span class="experience-role">
+                  {item.team ? `${item.role} · ${item.team}` : item.role}
+                </span>
+              </div>
+              <p class="experience-summary">{item.summary}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Optional Projects (auto-shown once you add entries in src/data/site.ts) -->
+  {
+    site.projects.length > 0 && (
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <h2 class="section-title" id="projects-heading">Selected work</h2>
+        </div>
+        <div class="card-grid">
+          {site.projects.map((project) =>
+            project.href ? (
+              <a
+                class="card"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div>
+                  <div class="card-top">
+                    <h3 class="card-title">{project.title}</h3>
+                    {project.tag && <span class="badge">{project.tag}</span>}
+                  </div>
+                  <p class="card-desc">{project.description}</p>
+                </div>
+                <div class="card-footer">
+                  <span>View project</span>
+                  <span>↗</span>
+                </div>
+              </a>
+            ) : (
+              <div class="card">
+                <div>
+                  <div class="card-top">
+                    <h3 class="card-title">{project.title}</h3>
+                    {project.tag && <span class="badge">{project.tag}</span>}
+                  </div>
+                  <p class="card-desc">{project.description}</p>
+                </div>
+              </div>
+            ),
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Recent Writing -->
+  <section class="section" aria-labelledby="writing-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="writing-heading">Writing</h2>
+      <a class="section-link" href="/writing">All posts →</a>
+    </div>
+    {
+      recentPosts.length > 0 ? (
+        <PostList posts={recentPosts} />
+      ) : (
+        <p class="muted-note">No posts published yet.</p>
+      )
+    }
+  </section>
+
+  <!-- Games -->
+  <section class="section" aria-labelledby="games-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="games-heading">Games</h2>
+      <a class="section-link" href="/games">All games →</a>
+    </div>
+    <div class="card-grid">
+      {featuredGames.map((game) => <GameCard game={game} />)}
+    </div>
+  </section>
+
+  <!-- Links & Contact -->
+  <section class="section" aria-labelledby="links-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="links-heading">Elsewhere</h2>
+    </div>
+    {
+      site.links.length > 0 ? (
+        <div class="links-row">
+          {site.links.map((link) => (
+            <a
+              class="social-link"
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              <span>{link.label}</span>
+              {link.note && <span class="social-note">{link.note}</span>}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="muted-note">
+          Social and contact links coming soon. Add them anytime in <code>src/data/site.ts</code>.
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, formatShortDate } from '../utils/date';
+
+interface Props {
+  posts: CollectionEntry<'writing'>[];
+  showDescription?: boolean;
+  shortDate?: boolean;
+}
+
+const { posts, showDescription = false, shortDate = false } = Astro.props;
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => (
+      <li class="post-row">
+        <a class="post-link" href={`/writing/${post.id}`}>
+          <time class="post-date" datetime={post.data.pubDate.toISOString()}>
+            {shortDate ? formatShortDate(post.data.pubDate) : formatDate(post.data.pubDate)}
+          </time>
+          <span class="post-main">
+            <span class="post-title">{post.data.title}</span>
+            {showDescription && <span class="post-desc">{post.data.description}</span>}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,50 @@
+---
+import type { GameEntry } from '../data/games';
+
+interface Props {
+  game: GameEntry;
+}
+
+const { game } = Astro.props;
+const isPlayable = Boolean(game.href) && game.kind !== 'soon';
+const isExternal = game.kind === 'external';
+const actionLabel =
+  game.kind === 'soon' ? 'Coming soon' : isExternal ? 'Open ↗' : 'Play →';
+---
+
+{
+  isPlayable ? (
+    <a
+      class="card"
+      href={game.href}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+    >
+      <div>
+        <div class="card-top">
+          <h3 class="card-title">{game.title}</h3>
+          {game.badge && <span class="badge">{game.badge}</span>}
+        </div>
+        <p class="card-desc">{game.description}</p>
+      </div>
+      <div class="card-footer">
+        <span>{(game.tags ?? []).join(' · ')}</span>
+        <span>{actionLabel}</span>
+      </div>
+    </a>
+  ) : (
+    <div class="card card-dashed">
+      <div>
+        <div class="card-top">
+          <h3 class="card-title">{game.title}</h3>
+          <span class="badge badge-muted">Soon</span>
+        </div>
+        <p class="card-desc">{game.description}</p>
+      </div>
+      <div class="card-footer">
+        <span>{(game.tags ?? []).join(' · ')}</span>
+        <span>{actionLabel}</span>
+      </div>
+    </div>
+  )
+}
