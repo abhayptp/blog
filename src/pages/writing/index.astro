@@ -20,12 +20,13 @@ const years = Array.from(grouped.entries()).sort((a, b) => b[0] - a[0]);
 
 <BaseLayout
   title="Writing"
-  description="Essays and notes on distributed systems, software engineering, and things I'm learning."
+  description="Notes on distributed storage, analytical databases, formal verification, and hardware tinkering."
 >
   <header class="page-header">
     <h1 class="page-title">Writing</h1>
     <p class="page-subtitle">
-      Occasional notes on distributed systems, reliability, engineering trade-offs, and side projects.
+      Notes on distributed storage, formal verification, hardware tinkering, and whatever rabbit hole
+      comes next.
     </p>
   </header>
 
@@ -40,9 +41,7 @@ const years = Array.from(grouped.entries()).sort((a, b) => b[0] - a[0]);
         </section>
       ))
     ) : (
-      <p class="muted-note">
-        No posts yet. Add a Markdown file inside <code>src/content/writing/</code> to publish your first post.
-      </p>
+      <p class="muted-note">Notes coming soon.</p>
     )
   }
 </BaseLayout>

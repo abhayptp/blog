@@ -1,10 +1,12 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://abhayps.com',
   output: 'static',
-  // Standard HTML whitespace handling (keeps inline spacing predictable)
+  trailingSlash: 'never',
   compressHTML: true,
+  integrations: [sitemap()],
   build: {
     format: 'directory',
   },
@@ -14,6 +16,7 @@ export default defineConfig({
         light: 'github-light',
         dark: 'github-dark-dimmed',
       },
+      defaultColor: false,
     },
   },
 });

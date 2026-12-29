@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Uncomment after adding @astrojs/sitemap if desired:
-# Sitemap: https://abhayps.com/sitemap-index.xml
+Sitemap: https://abhayps.com/sitemap-index.xml

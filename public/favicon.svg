@@ -1,21 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <style>
-    rect { fill: #18181b; }
-    text { fill: #fafaf8; }
+    rect { fill: #161618; }
+    path { fill: #faf9f6; }
+    circle { fill: #6ec4b8; }
     @media (prefers-color-scheme: dark) {
-      rect { fill: #eceef1; }
-      text { fill: #0f1113; }
+      rect { fill: #ededf0; }
+      path { fill: #0e1013; }
+      circle { fill: #1c4e4a; }
     }
   </style>
   <rect width="64" height="64" rx="14" />
-  <text
-    x="50%"
-    y="53%"
-    text-anchor="middle"
-    dominant-baseline="middle"
-    font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
-    font-size="27"
-    font-weight="600"
-    letter-spacing="-0.04em"
-  >AP</text>
+  <!-- Geometric 'A' mark -->
+  <path d="M32 14L17 48h6.2l3.1-7.4h11.4L40.8 48H47L32 14zm-3.5 21.2L32 26.8l3.5 8.4h-7z" />
+  <circle cx="49" cy="45" r="3" />
 </svg>

@@ -6,45 +6,41 @@ interface Props {
 }
 
 const { game } = Astro.props;
-const isPlayable = Boolean(game.href) && game.kind !== 'soon';
 const isExternal = game.kind === 'external';
-const actionLabel =
-  game.kind === 'soon' ? 'Coming soon' : isExternal ? 'Open ↗' : 'Play →';
+const actionLabel = isExternal ? 'Open ↗' : 'Play →';
+
+// Decorative 5x5 pattern for the Quorum preview thumbnail
+const quorumPattern = [
+  1, 1, 0, 1, 1,
+  1, 0, 1, 0, 1,
+  0, 1, 1, 1, 0,
+  1, 0, 1, 0, 1,
+  1, 1, 0, 1, 1,
+];
 ---
 
-{
-  isPlayable ? (
-    <a
-      class="card"
-      href={game.href}
-      target={isExternal ? '_blank' : undefined}
-      rel={isExternal ? 'noopener noreferrer' : undefined}
-    >
-      <div>
-        <div class="card-top">
-          <h3 class="card-title">{game.title}</h3>
-          {game.badge && <span class="badge">{game.badge}</span>}
-        </div>
-        <p class="card-desc">{game.description}</p>
-      </div>
-      <div class="card-footer">
-        <span>{(game.tags ?? []).join(' · ')}</span>
-        <span>{actionLabel}</span>
-      </div>
-    </a>
-  ) : (
-    <div class="card card-dashed">
-      <div>
-        <div class="card-top">
-          <h3 class="card-title">{game.title}</h3>
-          <span class="badge badge-muted">Soon</span>
-        </div>
-        <p class="card-desc">{game.description}</p>
-      </div>
-      <div class="card-footer">
-        <span>{(game.tags ?? []).join(' · ')}</span>
-        <span>{actionLabel}</span>
-      </div>
+<a
+  class="game-card"
+  href={game.href}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+>
+  <div class="game-card-body">
+    <h3 class="game-card-title">{game.title}</h3>
+    <p class="game-card-desc">{game.description}</p>
+    <div class="game-card-meta">
+      <span>{game.tags.join(' · ')}</span>
+      <span class="game-card-cta">{actionLabel}</span>
     </div>
-  )
-}
+  </div>
+
+  {
+    game.slug === 'quorum' && (
+      <div class="game-preview" aria-hidden="true">
+        {quorumPattern.map((lit) => (
+          <span class={lit ? 'game-preview-cell is-lit' : 'game-preview-cell'} />
+        ))}
+      </div>
+    )
+  }
+</a>

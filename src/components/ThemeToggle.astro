@@ -8,12 +8,12 @@
   <svg
     class="icon-sun"
     xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
+    width="17"
+    height="17"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.8"
+    stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -31,12 +31,12 @@
   <svg
     class="icon-moon"
     xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
+    width="17"
+    height="17"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.8"
+    stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -64,8 +64,19 @@
       try {
         localStorage.setItem('theme', next);
       } catch {
-        // Ignore storage errors (e.g., private mode)
+        // Ignore storage errors
       }
+      syncLabel();
+    });
+
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    media.addEventListener('change', (event) => {
+      try {
+        if (localStorage.getItem('theme')) return;
+      } catch {
+        // Ignore storage errors
+      }
+      document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
       syncLabel();
     });
   }

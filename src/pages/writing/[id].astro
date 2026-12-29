@@ -29,8 +29,14 @@ const { Content } = await render(post);
 const readingTime = estimateReadingTime(post.body);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} ogType="article">
-  <a class="back-link" href="/writing">← All writing</a>
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={post.data.pubDate.toISOString()}
+  updatedTime={post.data.updatedDate?.toISOString()}
+>
+  <a class="back-link" href="/writing">← Writing</a>
 
   <article>
     <header class="article-header">
@@ -52,7 +58,7 @@ const readingTime = estimateReadingTime(post.body);
       </div>
       {
         post.data.tags.length > 0 && (
-          <div class="tag-list" style="margin-top: 0.9rem;">
+          <div class="tag-list">
             {post.data.tags.map((tag) => (
               <span class="tag">{tag}</span>
             ))}
@@ -69,13 +75,11 @@ const readingTime = estimateReadingTime(post.body);
   {
     (olderPost || newerPost) && (
       <nav class="article-nav" aria-label="Post navigation">
-        {olderPost ? (
+        {olderPost && (
           <a class="article-nav-item prev" href={`/writing/${olderPost.id}`}>
             <span class="article-nav-label">← Older</span>
             <span class="article-nav-title">{olderPost.data.title}</span>
           </a>
-        ) : (
-          <div />
         )}
         {newerPost && (
           <a class="article-nav-item next" href={`/writing/${newerPost.id}`}>
