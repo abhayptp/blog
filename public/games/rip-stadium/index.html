@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rip Stadium</title>
+<meta name="description" content="Tune a spinning top, launch it into the stadium and battle the computer or a friend. Real physics decides every clash.">
+<link rel="canonical" href="https://abhayps.com/games/rip-stadium">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Rip Stadium">
+<meta property="og:description" content="Tune a spinning top, launch it into the stadium and battle the computer or a friend. Real physics decides every clash.">
+<meta property="og:url" content="https://abhayps.com/games/rip-stadium">
+<meta property="og:image" content="https://abhayps.com/games/rip-stadium/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd21f">
+<!-- Asset paths are absolute because the site serves this page without a trailing slash. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1:wght@400..900&display=swap">
+<link rel="stylesheet" href="/games/rip-stadium/style.css"></head>
+<body data-screen="garage">
+<canvas id="stage" aria-label="3D view of the tops and the stadium"></canvas>
+<div id="load">Loading the stadium…</div>
+
+<section id="garage" aria-label="Garage">
+  <header><h1>Rip Stadium</h1><div class="right"><button id="mute" class="round" aria-pressed="false">Sound on</button></div></header>
+  <div id="plate"><h2 id="bigname"></h2><p id="spec"></p></div>
+  <div id="panel">
+    <div class="seg" id="mode" role="group" aria-label="Opponent"></div>
+    <div id="who" role="group" aria-label="Whose top to edit"></div>
+    <div id="cpu"><label for="level">Computer skill</label><select id="level"><option value="0.15">Rookie</option><option value="0.55">Rival</option><option value="1">Champion</option></select></div>
+    <h3>Start from</h3><div id="presets"></div>
+    <div class="row"><label for="name">Name</label><input id="name" maxlength="18" autocomplete="off"><button id="undo">Undo</button><button id="random">Shuffle</button></div>
+    <h3>Blade</h3><div class="pick" id="blade" role="group" aria-label="Blade shape"></div><div class="sl" data-f="lobes reach bevel rubber"></div>
+    <h3>Weight disc</h3><div class="sl" data-f="disc spread"></div>
+    <h3>Tip and lock</h3><div class="seg" id="tip" role="group" aria-label="Tip shape"></div><div class="sl" data-f="height tipR grip lock"></div>
+    <h3>Spin direction</h3><div class="seg" id="spin" role="group" aria-label="Spin direction"></div><p class="note">Opposite spins grind and steal speed. Matching spins clash and bounce.</p>
+    <h3>Colours</h3><div class="sw" id="color" role="group" aria-label="Main colour"></div><div class="sw" id="trim" role="group" aria-label="Trim colour"></div>
+    <h3>Trade tops</h3><p class="note">Send a friend your code, or paste theirs to load it here.</p>
+    <div class="row"><input id="code" aria-label="Top code" spellcheck="false" autocomplete="off"><button id="copy">Copy</button><button id="paste">Load</button></div><p id="codemsg" role="status"></p>
+  </div>
+  <footer><dl id="stats"></dl><button id="go" class="big">Battle</button></footer>
+</section>
+
+<section id="battle" aria-label="Battle" hidden>
+  <div id="hud"><div class="pl" id="p0"></div><div id="mid"><button id="quit" class="round">Garage</button></div><div class="pl" id="p1"></div></div>
+  <div id="call" aria-live="polite"></div>
+  <div id="aim"><p id="aimtext"></p><div class="seg" id="lean" role="group" aria-label="Launch tilt"></div><button id="ready" class="big">Lock in</button></div>
+  <div id="meters"></div>
+  <div id="dashes"></div>
+  <div id="result" role="dialog" aria-label="Round result" hidden></div>
+</section>
+<script src="/games/rip-stadium/three.min.js"></script>
+<script src="/games/rip-stadium/physics.js"></script><script src="/games/rip-stadium/builds.js"></script><script src="/games/rip-stadium/tops.js"></script><script src="/games/rip-stadium/sound.js"></script><script src="/games/rip-stadium/arena.js"></script><script src="/games/rip-stadium/game.js"></script>
+</body></html>

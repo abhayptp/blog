@@ -36,4 +36,14 @@ export const games: GameEntry[] = [
     tags: ['Physics', 'WebGL'],
     featured: true,
   },
+  {
+    slug: 'rip-stadium',
+    title: 'Rip Stadium',
+    description:
+      'A spinning-top battle. Tune the blade, weight, tip and lock, then launch into the stadium against the computer or a friend. Real physics decides every clash.',
+    href: '/games/rip-stadium',
+    kind: 'static',
+    tags: ['Physics', '3D', '2 players'],
+    featured: true,
+  },
 ];
