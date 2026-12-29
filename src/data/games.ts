@@ -26,4 +26,14 @@ export const games: GameEntry[] = [
     tags: ['Puzzle', 'Logic'],
     featured: true,
   },
+  {
+    slug: 'perihelion',
+    title: 'Perihelion',
+    description:
+      'A gravity slingshot. Pull back, launch a comet, and bend its path around planets, moons and black holes to light a star. 24 levels, made for phones.',
+    href: '/games/perihelion',
+    kind: 'static',
+    tags: ['Physics', 'WebGL'],
+    featured: true,
+  },
 ];
